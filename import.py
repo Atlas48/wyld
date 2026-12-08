@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env uv run
 from sys import stderr, argv
 def nope():
 	from sys import exit

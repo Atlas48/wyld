@@ -1,3 +1,4 @@
+#!/usr/bin/env uv run
 from pathlib import Path
 from sys import stderr
 from functools import partial

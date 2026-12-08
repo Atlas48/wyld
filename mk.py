@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env uv run
 # Card renderer
 import argparse
 from copy import deepcopy

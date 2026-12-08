@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env uv run
 
 from pathlib import Path
 from lib.const import COLLECTIONS,CARD_DIR

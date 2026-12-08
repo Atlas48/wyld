@@ -1,3 +1,4 @@
+#!/usr/bin/env uv run
 #!/usr/bin/python
 #see also: util/imgcount.awk
 from os.path import isfile
