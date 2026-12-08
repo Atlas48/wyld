@@ -3,6 +3,7 @@ from pathlib import Path
 from mimetypes import guess_type
 from base64 import b64encode as b64
 from urllib.parse import quote as urlencode
+from anyascii import anyascii
 
 def datauri(p:str):
 	pp=Path("img")/Path(p)
@@ -17,4 +18,4 @@ def datauri(p:str):
 	else:
 		return "data:%s;base64,%s"%(t,b64(pp.read_bytes()).decode())
 def slugify(title: str) -> str:
-	return re.sub(r"\s+", "-", re.sub(r'[!"£$%^*()\[\];\'#:@~`<>?,./|\\]', "", title.lower()).strip())
+	return anyascii(re.sub(r"\s+", "-", re.sub(r'[!"£$%^*()\[\];\'#:@~`<>?,./|\\]', "", title.lower()).strip()))
