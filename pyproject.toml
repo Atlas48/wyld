@@ -9,5 +9,5 @@ dependencies = [
     "markdown>=3.11",
     "pillow>=12.3.0",
     "tomlkit>=0.15.2",
-    "xxhash>=4.0.1",
+    "xxhash>=4.1.0",
 ]
