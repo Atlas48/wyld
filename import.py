@@ -29,7 +29,6 @@ for fn in files:
 				continue
 			out_path = Path("card") / ctype / f"{slugify(title)}.toml"
 			if out_path.exists():
-				print(f"Skipping {fn}: {out_path} already exists.", file=stderr)
 				continue
 			doc = tomlkit.document()
 			doc["title"] = title
@@ -37,4 +36,4 @@ for fn in files:
 			doc["special"] = False
 			doc.add("content", tomlkit.string("", multiline=True))
 			out_path.write_text(tomlkit.dumps(doc), encoding='utf-8')
-			print(f"Generated {out_path}")
+			print(out_path)
