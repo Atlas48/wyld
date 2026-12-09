@@ -18,4 +18,4 @@ def datauri(p:str):
 	else:
 		return "data:%s;base64,%s"%(t,b64(pp.read_bytes()).decode())
 def slugify(title: str) -> str:
-	return anyascii(re.sub(r"\s+", "-", re.sub(r'[!"£$%^*()\[\];\'#:@~`<>?,./|\\]', "", title.lower()).strip()))
+	return anyascii(re.sub(r"\s+", "-", re.sub(r'[!"£$%^*()\[\];\'#:@~`<>?,./|\\]', "", title.lower().replace('&','and')).strip()))
