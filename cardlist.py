@@ -5,7 +5,6 @@ from functools import partial
 
 root=Path('build')
 scan=root/'card'
-f=(root/"index.html").open('w')
 head="""<!DOCTYPE html>
 <html>
 <head>
@@ -23,7 +22,6 @@ def a(*args):
 	return '<a href="%s">%s</a>'%args
 h1=partial(wrap,"h1")
 p=partial(wrap,"p")
-pr=partial(print,file=f)
 
 if not root.exists():
 	print("Can't run yet, need the build dir to exist.",file=stderr)
@@ -32,6 +30,8 @@ if not root.is_dir():
 	print("Despite prior warnings, something is blocking the way of the build dir.", file=stderr)
 	exit(2)
 
+f=(root/"index.html").open('w')
+pr=partial(print,file=f)
 f.write(head)
 for i in scan.iterdir():
 	if i.name.endswith('html') or not i.is_dir():
