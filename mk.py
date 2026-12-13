@@ -36,13 +36,14 @@ cardsame=templsame('card.svg.j2',fhash)
 basesame=templsame('basic.html.j2',fhash)
 
 print('== Checking files...')
-for i in root.glob('*.toml'):
+for i in root.glob('*.md'):
 	ch=qxh(i.read_bytes())
 	if not arg.all and basesame and fhash.get(str(i))==ch:
 		continue
 	src=build/i.with_suffix('.html')
 	src.write_text(templ.basic.render(content=i.read_text()))
 	fhash[str(i)]=ch
+	print(i.name,src.name,sep=" -> ")
 
 for d in coll:
 	(build/d).mkdir(exist_ok=True,parents=True)
