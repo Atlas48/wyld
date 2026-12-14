@@ -1,4 +1,9 @@
 # nushell environment
+if ($env.PROCESS_PATH? | is-not-empty) {
+  echo "script is designed to be sourced."
+  return 1
+}
+
 let $root = pwd
 
 def card [] {
