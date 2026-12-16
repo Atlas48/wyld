@@ -3,4 +3,5 @@ xp = 0
 txtsize = 0
 ttlsize = 0
 special = true
+img = "rowdy-patron.jpg"
 content = """A patron gets abusive with the Wayfarers."""
