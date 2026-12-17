@@ -1,7 +1,7 @@
-title = "The Morning Appears in the Skies"
+title = "Morning Appears in the Skies"
 xp = 8
-txtsize = 0
-ttlsize = -2
+txtsize = -3
+ttlsize = -5
 special = true
 img = "trainstation.jpg"
 content = """*"The dews of night still fresh on the leaf*
