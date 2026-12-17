@@ -9,6 +9,10 @@ head="""<!DOCTYPE html>
 <html>
 <head>
 <title>Template List</title>
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+.grid img{max-width:100%;height:auto;display:block}
+</style>
 </head>
 <body>
 """
@@ -21,7 +25,6 @@ def img(s):
 def a(*args):
 	return '<a href="%s">%s</a>'%args
 h1=partial(wrap,"h1")
-p=partial(wrap,"p")
 
 if not root.exists():
 	print("Can't run yet, need the build dir to exist.",file=stderr)
@@ -38,9 +41,10 @@ for i in scan.iterdir():
 		continue
 	print(i)
 	pr(h1(i.name.capitalize()))
+	pr('<div class="grid">')
 	for ii in i.iterdir():
 		print(ii)
-		pr(a(ii.relative_to(root),ii))
-		pr(p(img(ii.relative_to(root))))
+		pr(a(ii.relative_to(root),f"{ii.name}<br>{img(ii.relative_to(root))}"))
+	pr('</div>')
 f.write(foot)
 f.close()
