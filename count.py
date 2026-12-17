@@ -19,6 +19,8 @@ for d in coll:
 			continue
 		c+=1
 	if d.name in total:
-		print(d.name,c,'/',total[d.name],"(%.2f%%)"%((c/total[d.name])*100))
+		rem=total[d.name]-c
+		print(d.name,c,'/',total[d.name])
+		print("\t"+("complete!" if rem==0 else "%d remaining"%rem),"(%.2f%%)"%((c/total[d.name])*100))
 	else:
 		print(d.name,c)
