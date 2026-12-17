@@ -20,4 +20,5 @@ END {
 	print "undefined", undefined, (undefined/total)*100 "%";
 	print "null", null, (null/total)*100 "%";
 	print "missing", missing, (missing/total)*100 "%";
+	print "remaining", total-incomplete;
 }
