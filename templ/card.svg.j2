@@ -32,7 +32,7 @@
 		{{content|markdown}}
 		</div>
 	</foreignObject>
-	{% if xp is defined %}
+	{% if xp is defined and xp!=0 %}
 	<circle cx="30" cy="30" r="20" fill="#4A5899" stroke="#7792D4" stroke-width="4" />
 	<text x="30" y="38" font-family="serif" font-size="24" fill="#AAA" text-anchor="middle" font-weight="bold">{{xp}}</text>
 	{% endif %}
