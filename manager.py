@@ -30,7 +30,12 @@ def read_card(collection: str, slug: str) -> tomlkit.TOMLDocument:
 def write_card(collection: str, slug: str, data: dict):
 	doc = tomlkit.document()
 	doc["title"] = data.get("title", "")
-	for k in ("xp", "txtsize", "ttlsize"):
+	if collection not in ('boon','summon'):
+		try:
+			doc['xp']=int(data.get('xp') or 0)
+		except (ValueError, TypeError):
+		  doc['xp']=0
+	for k in ("txtsize", "ttlsize"):
 		try:
 			doc[k] = int(data.get(k) or 0)
 		except (ValueError, TypeError):
