@@ -1,0 +1,6 @@
+title = "Benediction"
+txtsize = 0
+ttlsize = 0
+special = false
+content = """Each player automatically succeeds the first roll of the session with a rank of 4.
+(Cannot be played when Damnation is played)"""
