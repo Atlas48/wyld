@@ -30,7 +30,7 @@ def read_card(collection: str, slug: str) -> tomlkit.TOMLDocument:
 def write_card(collection: str, slug: str, data: dict):
 	doc = tomlkit.document()
 	doc["title"] = data.get("title", "")
-	if collection not in ('boon','summon'):
+	if collection!='boon' and collection!='summon':
 		try:
 			doc['xp']=int(data.get('xp') or 0)
 		except (ValueError, TypeError):
@@ -111,6 +111,7 @@ class App(tk.Tk):
 		)):
 			ttk.Label(right, text=lbl).grid(row=i, column=0, sticky="w", padx=(0, 6))
 			w.grid(row=i, column=1, sticky="ew", pady=2)
+		self.l_xp = right.grid_slaves(row=2, column=0)[0]
 		ttk.Label(right, text="Img").grid(row=5, column=0, sticky="w", padx=(0, 6))
 
 		img_row = ttk.Frame(right)
@@ -145,6 +146,10 @@ class App(tk.Tk):
 
 	def _refresh_list(self, select_slug: str | None = None):
 		col = self._current_collection()
+		if col=='boon' or col=='summon':
+			self.l_xp.grid_remove(); self.f_xp.grid_remove()
+		else:
+			self.l_xp.grid(); self.f_xp.grid()
 		self._slugs[col] = list_cards(col)
 		lb = self.listboxes[col]
 		lb.delete(0, tk.END)
