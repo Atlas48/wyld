@@ -12,7 +12,9 @@ def card [] {
 	}
 }
 def write-card [] {
-	each {
-		|i| $i | reject type file | to toml | str replace -r '(?m)^content = "([^"].*)"$' 'content = """$1"""' | save -f $i.file
+	each { |i|
+		$i | reject type file | to toml | str replace -r '(?m)^content = "([^"].*)"$' 'content = """$1"""' | save -f $i.file
 	}
 }
+alias cards=card
+alias write-cards=write-card
